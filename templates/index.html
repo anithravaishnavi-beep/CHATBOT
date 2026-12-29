@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fc">
+  <title>SpeakSmart — English, more confidently</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" data-page="dashboard" aria-label="SpeakSmart home">
+      <span class="brand-mark"><i class="fa-solid fa-comment-dots"></i></span>
+      <span>Speak<span class="brand-light">Smart</span><small>ENGLISH, EVERY DAY</small></span>
+    </a>
+    <div class="side-label">LEARNING SPACE</div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="#dashboard" class="nav-link active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i>Dashboard</a>
+      <a href="#conversation" class="nav-link" data-page="conversation"><i class="fa-regular fa-comments"></i>AI conversation</a>
+      <a href="#grammar" class="nav-link" data-page="grammar"><i class="fa-solid fa-spell-check"></i>Grammar coach</a>
+      <a href="#vocabulary" class="nav-link" data-page="vocabulary"><i class="fa-solid fa-book-open"></i>Vocabulary builder</a>
+      <a href="#improve" class="nav-link" data-page="improve"><i class="fa-solid fa-wand-magic-sparkles"></i>Sentence studio</a>
+      <a href="#scenarios" class="nav-link" data-page="scenarios"><i class="fa-solid fa-masks-theater"></i>Practice scenarios</a>
+      <a href="#challenges" class="nav-link" data-page="challenges"><i class="fa-solid fa-bullseye"></i>Daily challenges</a>
+      <a href="#progress" class="nav-link" data-page="progress"><i class="fa-solid fa-chart-line"></i>My progress</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="level-card">
+        <div class="level-icon"><i class="fa-solid fa-sparkles"></i></div>
+        <div><small>YOUR LEARNING LEVEL</small><strong id="sidebar-level">Beginner</strong></div>
+        <a href="#settings" data-page="settings" aria-label="Settings"><i class="fa-solid fa-gear"></i></a>
+      </div>
+      <div class="user-chip"><span class="avatar user-avatar">Y</span><span><b>Your learning space</b><small>Keep showing up ✨</small></span></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="breadcrumbs">Learning space <span>/</span> <b id="page-crumb">Dashboard</b></div>
+      <div class="top-actions">
+        <span class="streak-pill"><i class="fa-solid fa-fire"></i><b id="top-streak">0</b> day streak</span>
+        <a class="icon-button settings-shortcut" href="#settings" data-page="settings" aria-label="Settings"><i class="fa-solid fa-sliders"></i></a>
+      </div>
+    </header>
+
+    <div class="content-wrap">
+      <section class="page-section active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PERSONAL ENGLISH COACH</div><h1>A little practice.<br><span>A lot more confidence.</span></h1>
+            <p class="welcome-copy">Your next great conversation starts right here. Let's make today count.</p>
+            <a href="#conversation" class="btn-primary-custom" data-page="conversation"><i class="fa-solid fa-message"></i> Start a conversation <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✦</div>
+            <div class="hero-face"><i class="fa-solid fa-comment-dots"></i></div>
+            <div class="float-note note-one"><i class="fa-solid fa-wave-square"></i> Hello there!</div>
+            <div class="float-note note-two"><span>✨</span> You're doing great</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><h2>Your learning snapshot</h2><p>Every small step adds up.</p></div><a href="#progress" class="text-link" data-page="progress">Full progress <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon lilac"><i class="fa-regular fa-comments"></i></span><span class="stat-trend">All time</span></div><strong id="stat-conversations">0</strong><span>Conversations</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue"><i class="fa-solid fa-paper-plane"></i></span><span class="stat-trend">All time</span></div><strong id="stat-messages">0</strong><span>Messages practiced</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon peach"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="stat-trend">Keep learning</span></div><strong id="stat-corrections">0</strong><span>Corrections learned</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon mint"><i class="fa-solid fa-book-open"></i></span><span class="stat-trend">Your collection</span></div><strong id="stat-words">0</strong><span>Words collected</span></article>
+        </div>
+
+        <div class="dashboard-columns">
+          <article class="panel-card challenge-preview">
+            <div class="panel-heading"><div><span class="small-kicker">TODAY'S FOCUS</span><h3>One step at a time</h3></div><span class="round-icon"><i class="fa-solid fa-bullseye"></i></span></div>
+            <div class="progress-label"><span>Daily progress</span><b id="challenge-progress-label">0 of 5 complete</b></div>
+            <div class="progress-track"><span id="challenge-progress-bar"></span></div>
+            <div class="mini-challenge" id="dashboard-challenge">Loading your challenges...</div>
+            <a href="#challenges" class="text-link" data-page="challenges">See today's challenges <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+          <article class="panel-card quick-practice">
+            <div class="panel-heading"><div><span class="small-kicker">READY WHEN YOU ARE</span><h3>Pick up a skill</h3></div><span class="round-icon purple"><i class="fa-solid fa-bolt"></i></span></div>
+            <button class="quick-link" data-page="grammar"><span class="quick-icon coral"><i class="fa-solid fa-spell-check"></i></span><span><b>Polish a sentence</b><small>Get a friendly grammar check</small></span><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="quick-link" data-page="vocabulary"><span class="quick-icon green"><i class="fa-solid fa-book-open"></i></span><span><b>Grow your vocabulary</b><small>Discover words for real life</small></span><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="quick-link" data-page="scenarios"><span class="quick-icon yellow"><i class="fa-solid fa-masks-theater"></i></span><span><b>Try a role-play</b><small>Practice a real-world moment</small></span><i class="fa-solid fa-chevron-right"></i></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="page-conversation">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR FRIENDLY ENGLISH TUTOR</div><h1>AI conversation</h1><p>Say what's on your mind. Learn as you go.</p></div><button class="btn-outline" id="new-chat"><i class="fa-solid fa-plus"></i> New conversation</button></div>
+        <div class="chat-layout">
+          <aside class="history-panel panel-card"><div class="history-head"><b>Recent chats</b><i class="fa-regular fa-clock"></i></div><div id="history-list" class="history-list"></div></aside>
+          <div class="chat-panel panel-card">
+            <div class="chat-topline"><span class="avatar ai-avatar"><i class="fa-solid fa-sparkles"></i></span><div><b>SpeakSmart tutor</b><small><span class="online-dot"></span> Here to help you practice</small></div><button class="icon-button ms-auto" id="clear-chat" title="Start a fresh chat"><i class="fa-solid fa-rotate-right"></i></button></div>
+            <div class="scenario-banner" id="scenario-banner" hidden><i class="fa-solid fa-masks-theater"></i> Practicing: <b id="scenario-name"></b><button id="end-scenario" class="banner-close" aria-label="End scenario"><i class="fa-solid fa-xmark"></i></button></div>
+            <div id="chat-messages" class="chat-messages" aria-live="polite">
+              <div class="message-row ai-row"><span class="avatar ai-avatar"><i class="fa-solid fa-sparkles"></i></span><div class="message-content"><div class="message-bubble">Hi there! I'm so glad you're here. We can talk about anything you'd like, and I'll gently help you grow your English along the way. What's something good that happened today?</div><small class="message-time">Your patient practice partner</small></div></div>
+            </div>
+            <div id="typing-indicator" class="typing-indicator" hidden><span></span><span></span><span></span> Your tutor is thinking</div>
+            <form class="chat-composer" id="chat-form"><textarea id="chat-input" rows="1" maxlength="2000" placeholder="Write a message in English..." aria-label="Your message"></textarea><div class="composer-actions"><span class="composer-hint">A safe space to make mistakes and grow.</span><div><button class="icon-button mic-button" type="button" id="mic-button" aria-label="Use microphone" title="Speak your message"><i class="fa-solid fa-microphone"></i></button><button class="icon-button speaker-button" type="button" id="play-speech" aria-label="Play latest tutor response" title="Play latest tutor response"><i class="fa-solid fa-volume-high"></i></button><button class="icon-button speaker-button" type="button" id="stop-speech" aria-label="Stop speaking" title="Stop audio"><i class="fa-solid fa-volume-xmark"></i></button><button class="send-button" type="submit" aria-label="Send message"><i class="fa-solid fa-arrow-up"></i></button></div></div><div class="voice-status" id="voice-status" role="status"></div></form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="page-grammar">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>GROW WITHOUT THE GUESSWORK</div><h1>Grammar coach</h1><p>Every sentence is a chance to learn something new.</p></div><span class="page-title-icon"><i class="fa-solid fa-spell-check"></i></span></div>
+        <div class="tool-layout"><article class="panel-card tool-card"><label class="field-label" for="grammar-input">Your sentence</label><textarea id="grammar-input" class="form-control custom-textarea" rows="5" maxlength="2000" placeholder="Type a sentence you'd like help with..."></textarea><div class="tool-footer"><span>Be curious. There are no wrong questions here.</span><button class="btn-primary-custom" id="grammar-submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Check my sentence</button></div><div id="grammar-result" class="result-area"></div></article><aside class="tip-card"><div class="tip-icon"><i class="fa-regular fa-lightbulb"></i></div><span class="small-kicker">A LITTLE REMINDER</span><h3>Mistakes mean you're trying.</h3><p>Each correction gives you a new tool to express yourself more clearly. Keep going — you're doing better than you think.</p><div class="tip-decoration">✦</div></aside></div>
+      </section>
+
+      <section class="page-section" id="page-vocabulary">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>WORDS FOR YOUR WORLD</div><h1>Vocabulary builder</h1><p>Collect useful words and make them your own.</p></div><button class="btn-primary-custom" id="generate-vocabulary"><i class="fa-solid fa-wand-magic-sparkles"></i> Discover words</button></div>
+        <div class="vocab-feature panel-card"><div class="vocab-feature-icon"><i class="fa-solid fa-sun"></i></div><div><span class="small-kicker">YOUR WORD OF THE DAY</span><h3>Choose a topic that interests you</h3><p>Your tutor will pick today's word and four friends to go with it.</p></div><div class="topic-input-wrap"><input id="vocab-topic" class="form-control" placeholder="e.g. travel, work, feelings"><i class="fa-solid fa-arrow-right"></i></div></div>
+        <div class="vocab-columns"><div><div class="section-heading compact"><div><h2>Discover</h2><p>Save a word to keep it close.</p></div></div><div id="vocab-results" class="vocab-grid empty-state"><i class="fa-solid fa-book-open"></i><p>Your next favorite word is one click away.</p></div></div><div><div class="section-heading compact"><div><h2>My word collection</h2><p>Words you want to remember.</p></div></div><div id="saved-words" class="saved-word-list"></div></div></div>
+      </section>
+
+      <section class="page-section" id="page-improve">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>FIND YOUR WORDS</div><h1>Sentence studio</h1><p>Explore different ways to express the same idea.</p></div><span class="page-title-icon pink"><i class="fa-solid fa-wand-magic-sparkles"></i></span></div>
+        <article class="panel-card tool-card improve-card"><label class="field-label" for="improve-input">What would you like to say?</label><textarea id="improve-input" class="form-control custom-textarea" rows="4" maxlength="2000" placeholder="Write a sentence, just as it comes to you..."></textarea><div class="tool-footer"><span>Keep your meaning. Find a new way to say it.</span><button class="btn-primary-custom" id="improve-submit"><i class="fa-solid fa-sparkles"></i> Show me options</button></div><div id="improve-result" class="result-area"></div></article>
+        <div class="three-notes"><div><i class="fa-solid fa-check"></i><b>Clearer</b><span>Make your meaning easy to follow.</span></div><div><i class="fa-solid fa-heart"></i><b>More natural</b><span>Sound like yourself in everyday English.</span></div><div><i class="fa-solid fa-briefcase"></i><b>More polished</b><span>Find a professional tone when you need one.</span></div></div>
+      </section>
+
+      <section class="page-section" id="page-scenarios">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>REAL-LIFE REHEARSAL</div><h1>Practice scenarios</h1><p>Try it here first. Feel more ready out there.</p></div><span class="page-title-icon"><i class="fa-solid fa-masks-theater"></i></span></div>
+        <div id="scenario-grid" class="scenario-grid"></div>
+      </section>
+
+      <section class="page-section" id="page-challenges">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>SMALL STEPS, REAL GROWTH</div><h1>Daily challenges</h1><p>Choose a challenge, give it a try, and celebrate showing up.</p></div><span class="page-title-icon yellow"><i class="fa-solid fa-bullseye"></i></span></div>
+        <div class="challenge-summary panel-card"><div class="summary-badge"><i class="fa-solid fa-sun"></i></div><div><span class="small-kicker">TODAY IS A FRESH START</span><h3 id="challenge-summary-title">You're building a great habit.</h3><p id="challenge-summary-copy">Pick any challenge that feels right for you today.</p></div><div class="summary-count"><strong id="challenge-count">0/5</strong><span>completed</span></div></div>
+        <div id="challenge-list" class="challenge-list"></div>
+      </section>
+
+      <section class="page-section" id="page-progress">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>LOOK HOW FAR YOU'VE COME</div><h1>My progress</h1><p>Your effort is adding up, one practice at a time.</p></div><span class="page-title-icon green"><i class="fa-solid fa-chart-line"></i></span></div>
+        <div class="progress-hero panel-card"><div><span class="small-kicker">YOUR CURRENT LEARNING LEVEL</span><h2 id="progress-level">Beginner</h2><p>Every conversation, correction, and new word helps you move forward.</p></div><div class="progress-ring" id="progress-ring"><div><b id="completion-value">0%</b><small>today's goals</small></div></div></div>
+        <div class="stats-grid progress-stats">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon lilac"><i class="fa-regular fa-comments"></i></span></div><strong id="progress-conversations">0</strong><span>Conversations started</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue"><i class="fa-solid fa-paper-plane"></i></span></div><strong id="progress-messages">0</strong><span>Messages practiced</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon peach"><i class="fa-solid fa-check-double"></i></span></div><strong id="progress-corrections">0</strong><span>Corrections learned</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon mint"><i class="fa-solid fa-fire"></i></span></div><strong id="progress-streak">0</strong><span>Day practice streak</span></article>
+        </div>
+        <article class="panel-card progress-note"><span class="note-emoji">🌱</span><div><b>Progress isn't about perfection.</b><p>It's about being a little braver with your English today than you were yesterday.</p></div></article>
+      </section>
+
+      <section class="page-section" id="page-settings">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>MAKE IT YOURS</div><h1>Your settings</h1><p>A good tutor meets you where you are.</p></div><span class="page-title-icon"><i class="fa-solid fa-sliders"></i></span></div>
+        <article class="panel-card settings-card"><div class="settings-heading"><span class="settings-big-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><h3>Your English level</h3><p>Your tutor will adapt vocabulary, conversation, and explanations to suit you.</p></div></div><div class="level-options">
+          <label class="level-option"><input type="radio" name="level" value="Beginner"><span class="level-option-mark"><i class="fa-solid fa-seedling"></i></span><span><b>Beginner</b><small>I'm building the basics.</small></span><i class="fa-solid fa-circle-check selected-check"></i></label>
+          <label class="level-option"><input type="radio" name="level" value="Intermediate"><span class="level-option-mark blue"><i class="fa-solid fa-leaf"></i></span><span><b>Intermediate</b><small>I can chat, and want to grow.</small></span><i class="fa-solid fa-circle-check selected-check"></i></label>
+          <label class="level-option"><input type="radio" name="level" value="Advanced"><span class="level-option-mark purple"><i class="fa-solid fa-tree"></i></span><span><b>Advanced</b><small>Help me sound more polished.</small></span><i class="fa-solid fa-circle-check selected-check"></i></label>
+        </div><div class="settings-footer"><span id="settings-status">Your preference shapes your practice.</span><button class="btn-primary-custom" id="save-settings"><i class="fa-solid fa-check"></i> Save my level</button></div></article>
+        <article class="panel-card privacy-note"><i class="fa-solid fa-lock"></i><div><b>Your learning stays yours</b><p>Your practice history is stored locally in this app's SQLite database.</p></div></article>
+      </section>
+    </div>
+    <footer class="app-footer"><span>Made for every brave first sentence.</span><span><i class="fa-solid fa-heart"></i> SpeakSmart</span></footer>
+  </main>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
